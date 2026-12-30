@@ -12,8 +12,9 @@ class IndexView(generic.ListView):
         return Todo.objects.order_by('-created_at')
 
 def add(request):
-    title = request.POST['title']
-    Todo.objects.create(title=title)
+    title = request.POST['title'].strip()
+    if title:
+        Todo.objects.create(title=title)
 
     return redirect('todos:index')
 
